@@ -1,53 +1,50 @@
-Proyecto 1 Limpieza y Transformación de Datos de GreenMart
-Claudio Grondona Pérez
+# Limpieza y transformación de datos de GreenMart
 
+**Autor:** Claudio Grondona Pérez
 
-Breve descripción del proyecto.
+**Herramientas:** Python, pandas y Jupyter Notebook.
 
-Este proyecto consiste en una limpieza y normalización de datos para la empresa “Greenmart”.
+## Descripción del proyecto
 
-Los datos constan de 11 columnas y 10400 filas. Estos datos necesitan ser filtrados para eliminar filas duplicadas, eliminar o arreglar inconsistencias con datos nulos, estructurar y hacer normativos algunos de los campos.
+Este proyecto consiste en la limpieza y normalización de datos de la empresa «GreenMart».
 
-Los datos matemáticos han de ser consistentes, estructurados y en definitiva dejar unos datos listos para un análisis.
+El conjunto de datos consta de **11 columnas y 10.400 filas**. Era necesario filtrar las filas duplicadas, eliminar o corregir las inconsistencias con datos nulos, estructurar algunos campos y normalizar su formato, de modo que los datos numéricos fueran consistentes y el conjunto quedara listo para el análisis.
 
+La limpieza de datos es una de las fases clave de cualquier análisis o preparación para *machine learning*. En los datos de partida se detectaron valores nulos, registros duplicados, tipos de datos incorrectos y valores atípicos extremos que podían distorsionar la realidad de la tienda.
 
-La limpieza de datos es una (si no la más) de las fases clave de cualquier análisis o preparación para machine learning.
+## Proceso de limpieza y decisiones clave
 
-En los datos provistos he detectado la presencia de valores nulos, registros duplicados, tipos de datos incorrectos y valores atípicos extremos que podían distorsionar la realidad de la tienda.
+### 1. Gestión de duplicados
 
-Procesos de limpieza y decisiones clave.
+Se encontraron **367 filas totalmente duplicadas**. En una empresa de venta al público y al por mayor esto podría ser posible, pero los datos carecen de un identificador de la compra (número de transacción, ticket u hora), por lo que no se puede garantizar que fueran copias legítimas. Por ello se decidió eliminarlas, teniendo en cuenta el bajo impacto de su desaparición.
 
-Vamos a dividir este apartado en tres subapartados, empezaremos por la gestión de duplicados:
+### 2. Tratamiento de valores nulos
 
-Se han encontrado 367 filas totalmente duplicadas, esto en una empresa de venta tanto al público como al pormayor, puede ser posible. Sin embargo al carecer estos datos de un identificador de la compra (tal como un número de transacción o de ticket) o incluso la hora de la compra no se puede garantizar que sean copias legítimas. Esto hace que haya decidido borrarlos. teniendo en cuenta el bajo impacto que podría tener la desaparición de estos datos.
+- En las columnas de texto, las líneas con fallos se preservaron sustituyendo el valor ausente por «desconocido» (afecta, por ejemplo, a nombre y ciudad). La decisión se basa en que esos registros siguen siendo útiles desde el punto de vista de ventas y financiero: se deja en segundo plano el «quién» para centrarse en el «cuánto».
+- En los bloques financieros, como el gasto total, se eliminó de forma sistemática un **7 % de los datos** que presentaba un patrón de errores donde faltaban datos críticos.
 
-Pasamos ahora a hablar del tratamiento de nulos: 
+### 3. Estandarización
 
-En las columnas en las que tenemos texto (str)  hemos preservado las líneas con fallos al sustituirlas por un sencillo “desconocido”. Esto afecta a nombre y ciudad por ejemplo.
+- Todos los campos de texto se normalizaron en minúsculas para evitar espacios en blanco y versiones distintas de una misma palabra.
+- El campo de fecha de compra se convirtió a formato `datetime`, lo que facilita filtrar por días, meses o años.
 
-Esta decisión está basada en que creo que estos datos son útiles desde un punto de vista de ventas y financiero, lo cual deja en un segundo plano a el “quién” para centrarse en un “cuanto”.
-En cuanto a los bloques financieros como gastos totales, se ha eliminado de forma sistemática un 7% de datos que tenían un patrón de errores sistémicos donde faltaban datos críticos.
+### 4. Anomalías y validación
 
-Por último hablaremos de la estandarización:
+Se realizó un análisis de anomalías y una validación matemática de algunos campos:
 
-Todos los campos con texto han sido normalizados en minúsculas, para poder así evitar espacios en blanco y diferentes versiones de las mismas palabras. Igualmente para el campo de fecha de compra se le ha dado formato de “datetime” lo cual podría facilitar en el futuro el trabajo con los datos pudiendo filtrar por días, mes o año.
+- Se eliminaron **14 registros** que eran claramente errores (por ejemplo, compras de 3.200 € en leche sin ningún dato del cliente).
+- Se mantuvieron **96 compras «sospechosas»** con más de 100 unidades de algún artículo, porque podrían corresponder a un mayorista y el resto de sus datos era, en principio, correcto.
+- Se confirmó que en el **100 % de los registros** el total gastado coincide con el precio por la cantidad.
 
-Se hizo también un análisis de anomalías y una validación matemática de algunos campos.
+## Estado final y conclusiones
 
-Se eliminaron 14 registros que claramente eran algún tipo de error (ej. compras de 3200 euros en leche sin ningún dato del cliente).
+- Ausencia total de valores nulos en el conjunto final.
+- Los productos «orgánicos» son el motor principal de ingresos, por lo que conviene prestar atención al cuidado de sus líneas de venta.
+- La categoría «snack» presenta una alta rentabilidad por unidad vendida; se sugiere colocarla en lugares estratégicos, como la línea de caja o la venta cruzada.
+- La categoría «dairy» atrae volumen aunque genera menos ingresos; ese cliente que acude por este producto es un comprador potencial de otros artículos, por lo que se recomienda usarlo como reclamo para impulsar otras áreas.
 
-Se tomó la decisión de mantener 96 compras “sospechosas” que tenían más de 100 unidades de algún artículo. Esta decisión se motivó en que podría ser una compra por parte de un mayorista ya que todos los datos eran, en principio, correctos.
+## Contenido del repositorio
 
-Por último se confirmó que en el 100% de registros coincide el total gastado con las columnas de precio y cantidad.
-
- 
-Estado final y conclusiones.
-
-En cuanto a las métricas, queda confirmado la ausencia total de valores nulos.
-
-Por último, tras una brevísima reflexión del negocio y tras realizar un gráfico muy ilustrativo
-podemos deducir que la venta de los productos “orgánicos” es el motor principal de ingresos, lo cual hace que tenga que prestar atención al cuidado de sus líneas de venta.
-
-El apartado “snack” presenta una alta rentabilidad por unidad vendida, se sugiere colocarlo en lugares estratégicos como en línea de caja o en venta cruzada.
-
-Por último “dairy” atrae volumen y genera menos ingresos, pero ese volumen que viene a por este producto es un potencial comprador de otros productos de la tienda. Se recomienda utilizar este reclamo para impulsar otras áreas.
+- `notebooks/`: cuaderno de Jupyter con el proceso de limpieza.
+- `reports/`: informe del proyecto en PDF.
+- `data/`: datos del proyecto.
